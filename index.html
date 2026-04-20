@@ -1,0 +1,786 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviewFlow — Превърнете доволните клиенти в бизнес предимство</title>
+  <meta name="description" content="Премиум NFC и QR система за събиране на реални Google ревюта от доволни клиенти. Без фалшиви профили. Без сиви практики. Без излишно усложнение." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8f7f4;
+      --bg-2:#ffffff;
+      --surface:#fffdfa;
+      --text:#0f1720;
+      --muted:#6b7280;
+      --line:#ece7df;
+      --line-2:#e3ddd4;
+      --gold:#f28c28;
+      --gold-2:#ff7a00;
+      --navy:#101827;
+      --navy-soft:#1b2435;
+      --shadow-sm:0 10px 25px rgba(16,24,39,.05);
+      --shadow-md:0 16px 38px rgba(16,24,39,.08);
+      --shadow-lg:0 28px 70px rgba(16,24,39,.12);
+      --radius:22px;
+      --max:1220px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(900px 380px at 10% -10%, rgba(200,169,107,.10), transparent 45%),
+        radial-gradient(900px 340px at 100% 0%, rgba(16,24,39,.05), transparent 45%),
+        linear-gradient(180deg,#fcfbf8 0%, #f8f7f4 100%);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      line-height:1.55;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .section{padding:86px 0}
+    .section-sm{padding:58px 0}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(252,251,248,.78);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(236,231,223,.9);
+    }
+    .nav{
+      min-height:78px;
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+      font-weight:900;font-size:20px;color:var(--navy);
+      letter-spacing:-.03em;
+    }
+    .brand-badge{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--navy),#25314a);
+      color:var(--gold);font-weight:900;
+      box-shadow:var(--shadow-md);
+      border:1px solid rgba(200,169,107,.25);
+    }
+    .nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+    .nav-links a{font-weight:600;color:#374151}
+    .mini-btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:11px 16px;border-radius:14px;
+      background:linear-gradient(135deg,var(--navy),var(--navy-soft));
+      color:#fff;border:1px solid rgba(16,24,39,.95);
+      box-shadow:var(--shadow-sm);font-weight:800;
+    }
+
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+      font-size:12px;font-weight:800;letter-spacing:.04em;
+      color:#4b5563;text-transform:uppercase;
+    }
+    .eyebrow .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),#e4c791);
+      box-shadow:0 0 0 6px rgba(200,169,107,.12);
+    }
+
+    h1,h2,h3,h4{
+      margin:0 0 14px;
+      line-height:1.03;
+      letter-spacing:-.05em;
+      color:var(--navy);
+    }
+    h1{
+      font-family:Sora,Inter,sans-serif;
+      font-size:68px;
+    }
+    h2{
+      font-family:Sora,Inter,sans-serif;
+      font-size:44px;
+    }
+    h3{font-size:24px}
+    h4{font-size:18px}
+    p{margin:0 0 14px;color:var(--muted)}
+    .lead{
+      font-size:20px;
+      color:#4b5563;
+      max-width:760px;
+    }
+    .gold-text{
+      background:linear-gradient(135deg,#ff7a00,#ff9f43);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+
+    .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 22px;border-radius:16px;
+      font-weight:800;border:1px solid var(--line-2);
+      transition:all .18s ease;
+      cursor:pointer;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--navy),#1e293b);
+      color:#fff;border-color:#111827;
+      box-shadow:var(--shadow-md);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 40px rgba(16,24,39,.16)}
+    .btn-secondary{
+      background:rgba(255,255,255,.88);color:var(--text);
+      backdrop-filter:blur(10px);
+    }
+    .btn-secondary:hover{background:#fff;transform:translateY(-1px)}
+    .btn-light{
+      background:#fff;color:var(--navy);border-color:rgba(255,255,255,.18)
+    }
+
+    .hero{
+      padding:44px 0 62px;
+      border-bottom:1px solid var(--line);
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.04fr .96fr;gap:38px;align-items:center;
+    }
+    .hero-right{
+      position:relative;
+      min-height:650px;
+      border-radius:30px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg,#fffdfa 0%, #f8f5ef 100%);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-lg);
+      padding:22px;
+    }
+    .glass-card{
+      background:rgba(255,255,255,.78);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.84);
+      box-shadow:var(--shadow-md);
+      border-radius:22px;
+    }
+    .hero-proof{
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;
+    }
+    .proof-pill{
+      padding:10px 13px;border-radius:999px;
+      background:rgba(255,255,255,.82);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-sm);
+      font-size:13px;font-weight:800;color:#3f4755;
+    }
+    .small-note{
+      font-size:12px;color:#9aa1ad;margin-top:10px
+    }
+
+    /* Hero mockup */
+    .scene{position:relative;height:100%;min-height:600px}
+    .desk{
+      position:absolute;left:-8%;right:-8%;bottom:0;height:170px;
+      background:linear-gradient(180deg,#edf2f7,#e5e7eb);
+      border-top-left-radius:42px;border-top-right-radius:42px;
+      box-shadow:inset 0 10px 24px rgba(255,255,255,.45);
+      opacity:.55;
+    }
+    .counter{
+      position:absolute;left:4%;bottom:100px;width:48%;
+      padding:18px;
+      transform:rotate(-4deg);
+    }
+    .counter .mini-title{font-size:14px;font-weight:900;color:var(--navy)}
+    .counter .mini-sub{font-size:12px;color:var(--muted)}
+    .sticker{
+      margin-top:12px;
+      width:100%;height:200px;border-radius:22px;padding:20px;position:relative;overflow:hidden;
+      background:
+        radial-gradient(140px 120px at 18% 18%, rgba(255,255,255,.20), transparent 60%),
+        linear-gradient(135deg,#111827 0%, #1c2942 58%, #4338ca 100%);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 20px 45px rgba(15,23,42,.22);
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .sticker .nfc{
+      align-self:flex-start;
+      padding:8px 11px;border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      font-size:12px;font-weight:800;color:#fff;
+    }
+    .sticker h3{font-family:Sora,Inter,sans-serif;font-size:24px;margin:0;color:#fff}
+    .sticker p{margin:0;color:rgba(255,255,255,.82);font-size:13px}
+    .qr{
+      position:absolute;right:16px;bottom:16px;
+      width:60px;height:60px;border-radius:14px;background:#fff;
+      box-shadow:0 10px 20px rgba(0,0,0,.18);
+      background-image:
+        linear-gradient(90deg,#111 10px,transparent 10px),
+        linear-gradient(#111 10px,transparent 10px),
+        linear-gradient(90deg,transparent 50px,#111 50px),
+        linear-gradient(transparent 50px,#111 50px),
+        repeating-linear-gradient(90deg,#111 0 4px,#fff 4px 8px),
+        repeating-linear-gradient(#111 0 4px,#fff 4px 8px);
+      background-size:16px 16px,16px 16px,16px 16px,16px 16px,8px 100%,100% 8px;
+      background-position:0 0,0 0,100% 0,0 100%,0 0,0 0;
+      background-repeat:no-repeat;
+    }
+    .phone{
+      position:absolute;right:5%;top:8%;
+      width:290px;height:580px;border-radius:42px;padding:14px;
+      background:linear-gradient(180deg,#0f172a,#111827);
+      box-shadow:0 40px 70px rgba(15,23,42,.28);
+      transform:rotate(8deg);
+    }
+    .phone-screen{
+      width:100%;height:100%;border-radius:30px;
+      background:linear-gradient(180deg,#fff,#f8fafc);
+      border:1px solid rgba(255,255,255,.22);
+      overflow:hidden;
+    }
+    .phone-top{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:16px 18px 10px;border-bottom:1px solid var(--line)
+    }
+    .phone-body{padding:18px}
+    .rating-card{
+      background:#fff;border:1px solid var(--line);border-radius:18px;
+      padding:16px;box-shadow:var(--shadow-sm)
+    }
+    .stars{color:#f59e0b;font-size:22px;letter-spacing:1px}
+    .bars{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+    .bar{
+      height:12px;background:#edf2f7;border-radius:999px;overflow:hidden
+    }
+    .bar > span{
+      display:block;height:100%;border-radius:999px;
+      background:linear-gradient(90deg,var(--gold),#e6c889)
+    }
+    .tap-ring{
+      position:absolute;left:43%;bottom:170px;width:118px;height:118px;border-radius:50%;
+      border:2px solid rgba(242,140,40,.26);animation:pulse 2.6s infinite;
+    }
+    .tap-ring:before,.tap-ring:after{
+      content:"";position:absolute;border-radius:50%;inset:-14px;border:2px solid rgba(242,140,40,.12)
+    }
+    .tap-ring:after{inset:-28px;border-color:rgba(16,24,39,.08)}
+    @keyframes pulse{
+      0%{transform:scale(.94);opacity:.78}
+      70%{transform:scale(1.06);opacity:1}
+      100%{transform:scale(.94);opacity:.78}
+    }
+    .floating{
+      position:absolute;
+      padding:10px 12px;border-radius:16px;
+      background:rgba(255,255,255,.86);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:var(--shadow-md);
+      font-size:13px;font-weight:800;color:#1f2937;
+    }
+    .f1{left:7%;top:7%}
+    .f2{right:9%;top:6%}
+    .f3{left:4%;bottom:23%}
+    .f4{right:10%;bottom:13%}
+
+    .section-head{max-width:820px;margin:0 auto 30px;text-align:center}
+    .pain-grid,.steps-grid,.plans,.faq-grid,.platform-grid,.benefit-grid,.proof-strip{
+      display:grid;gap:18px
+    }
+    .pain-grid{grid-template-columns:repeat(4,1fr)}
+    .steps-grid{grid-template-columns:repeat(3,1fr)}
+    .platform-grid{grid-template-columns:repeat(4,1fr)}
+    .benefit-grid{grid-template-columns:repeat(2,1fr)}
+    .proof-strip{grid-template-columns:repeat(3,1fr);margin-top:18px}
+    .pain-card,.step,.platform,.mini-card,.faq-item,.proof-card{
+      background:rgba(255,255,255,.86);
+      backdrop-filter:blur(10px);
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:var(--shadow-md);
+      padding:22px;
+      overflow:hidden;
+    }
+    .icon{
+      width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+      font-size:20px;
+      background:linear-gradient(135deg,#fff7ea,#f7f2ea);
+      border:1px solid rgba(200,169,107,.18);
+      margin-bottom:14px;
+    }
+    .proof-card .big{
+      font-size:36px;font-weight:900;letter-spacing:-.04em;color:var(--navy)
+    }
+
+    .comparison{
+      background:
+        radial-gradient(700px 240px at 0% 0%, rgba(200,169,107,.12), transparent 45%),
+        linear-gradient(180deg,#0f172a,#141d2f);
+      color:#fff;border-radius:32px;padding:36px;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 28px 60px rgba(15,23,42,.22)
+    }
+    .comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+    .comp-box{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      border-radius:22px;padding:24px;
+      color:#f8fafc;
+    }
+    .list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+    .li{display:flex;gap:10px;align-items:flex-start}
+    .li .check{font-weight:900}
+
+    .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
+    .plan{
+      background:rgba(255,255,255,.9);
+      border:1px solid var(--line);
+      border-radius:26px;
+      box-shadow:var(--shadow-md);
+      padding:26px;position:relative;display:flex;flex-direction:column
+    }
+    .plan.popular{
+      transform:translateY(-6px);
+      border:1.5px solid rgba(200,169,107,.5);
+      box-shadow:0 30px 60px rgba(200,169,107,.18)
+    }
+    .popular-badge{
+      position:absolute;top:14px;right:14px;
+      background:#fff8ea;color:#8a6428;
+      border:1px solid rgba(200,169,107,.32);
+      border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900
+    }
+    .price{font-size:46px;font-weight:900;letter-spacing:-.05em}
+    .price small{font-size:16px;font-weight:700;color:var(--muted)}
+    .plan ul{list-style:none;padding:0;margin:18px 0 24px;display:flex;flex-direction:column;gap:12px}
+    .plan li{display:flex;gap:10px;color:#374151}
+    .plan .btn{margin-top:auto}
+
+    .faq-grid{grid-template-columns:1fr 1fr}
+
+    .cta-box{
+      background:
+        radial-gradient(800px 260px at 0% 0%, rgba(200,169,107,.14), transparent 48%),
+        radial-gradient(800px 260px at 100% 0%, rgba(255,255,255,.06), transparent 48%),
+        linear-gradient(135deg,#111827,#1f2937);
+      color:#fff;border-radius:32px;padding:42px;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 28px 60px rgba(15,23,42,.22)
+    }
+    .cta-box p{color:#e5e7eb}
+    .footer{
+      padding:28px 0 52px;border-top:1px solid var(--line);color:var(--muted);font-size:14px
+    }
+    .section-alt{
+      background:linear-gradient(180deg,#f6f7fb,#ffffff);
+    }
+
+    @media (max-width: 1120px){
+      h1{font-size:54px}
+      .hero-grid,.comparison-grid{grid-template-columns:1fr}
+      .pain-grid,.steps-grid,.plans,.faq-grid,.platform-grid,.benefit-grid,.proof-strip{grid-template-columns:1fr 1fr}
+      .hero-right{min-height:580px}
+      .phone{width:250px;height:500px}
+    }
+    @media (max-width: 760px){
+      .nav-links{display:none}
+      h1{font-size:42px}
+      h2{font-size:31px}
+      .pain-grid,.steps-grid,.plans,.faq-grid,.platform-grid,.benefit-grid,.proof-strip{grid-template-columns:1fr}
+      .container{padding:0 16px}
+      .hero{padding-top:24px}
+      .hero-right{min-height:520px;padding:16px}
+      .phone{width:220px;height:440px;right:0;top:18%}
+      .counter{width:58%;left:1%;bottom:82px}
+    }
+  
+    .phone{
+      animation:phoneFloat 4.8s ease-in-out infinite;
+      transform-origin:center center;
+    }
+    .counter{
+      animation:cardFloat 5.6s ease-in-out infinite;
+      transform-origin:center center;
+    }
+    @keyframes phoneFloat{
+      0%{transform:rotate(8deg) translateY(0px) translateX(0px)}
+      50%{transform:rotate(6deg) translateY(8px) translateX(-6px)}
+      100%{transform:rotate(8deg) translateY(0px) translateX(0px)}
+    }
+    @keyframes cardFloat{
+      0%{transform:rotate(-4deg) translateY(0px)}
+      50%{transform:rotate(-3deg) translateY(-6px)}
+      100%{transform:rotate(-4deg) translateY(0px)}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">R</div>
+        <div>ReviewFlow</div>
+      </div>
+      <div class="nav-links">
+        <a href="#for-whom">За кого?</a>
+        <a href="#how">Как работи?</a>
+        <a href="#pricing">Цени</a>
+        <a href="#faq">ЧЗВ</a>
+        <a href="#contact" class="mini-btn">Пиши ни</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> WHITE PREMIUM LUXURY</div>
+        <h1>Превърнете доволните клиенти в <span class="gold-text">бизнес предимство.</span></h1>
+        <p class="lead">
+          Премиум NFC и QR система за реални Google ревюта от клиенти на място.
+          Лесна за тях. Ценна за вас. Легитимна, красива и създадена да работи в точния момент.
+        </p>
+
+        <div class="btns">
+          <a href="#pricing" class="btn btn-primary">Виж пакетите</a>
+          <a href="#how" class="btn btn-secondary">Как работи?</a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="proof-pill">Google Reviews</div>
+          <div class="proof-pill">NFC Stickers</div>
+          <div class="proof-pill">QR Backup</div>
+          <div class="proof-pill">Feedback Funnel</div>
+          <div class="proof-pill">Local Business</div>
+        </div>
+        <div class="small-note">Ние не продаваме ревюта. Ние изграждаме система, чрез която реалните ви клиенти оставят мнения много по-лесно.</div>
+      </div>
+
+      <div class="hero-right">
+        <div class="floating f1">1 tap → review</div>
+        <div class="floating f2">Premium first impression</div>
+        <div class="floating f3">Real clients only</div>
+        <div class="floating f4">No fake profiles</div>
+
+        <div class="scene">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <strong>Google Review</strong>
+                <span style="color:#94a3b8;font-size:12px">11:24</span>
+              </div>
+              <div class="phone-body">
+                <div class="rating-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <div>
+                      <div style="font-size:13px;color:#64748b">ReviewFlow Demo</div>
+                      <div style="font-size:20px;font-weight:900;margin-top:4px">4.8</div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                  </div>
+                  <div class="bars">
+                    <div class="bar"><span style="width:92%"></span></div>
+                    <div class="bar"><span style="width:78%"></span></div>
+                    <div class="bar"><span style="width:62%"></span></div>
+                    <div class="bar"><span style="width:42%"></span></div>
+                  </div>
+                  <div style="margin-top:16px;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)">
+                    <div style="font-size:13px;color:#475569;font-weight:700">Оставете мнение</div>
+                    <div style="font-size:12px;color:#94a3b8;margin-top:6px">Току-що посетих това място и искам да споделя впечатление.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="counter glass-card">
+            <div class="mini-title">NFC Review Sticker</div>
+            <div class="mini-sub">Поставен на рецепция / каса / маса</div>
+            <div class="sticker">
+              <div class="nfc">Tap to review</div>
+              <div>
+                <h3>Споделете мнението си</h3>
+                <p>Отнема секунди. Помага на други клиенти да ни открият.</p>
+              </div>
+              <div class="qr"></div>
+            </div>
+          </div>
+
+          <div class="tap-ring"></div>
+          <div class="desk"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm section-alt">
+    <div class="container">
+      <div class="proof-strip">
+        <div class="proof-card">
+          <div class="big">95%</div>
+          <p>от доволните клиенти няма да оставят ревю сами, ако процесът не е лесен и навременен.</p>
+        </div>
+        <div class="proof-card">
+          <div class="big">4.7+</div>
+          <p>е зоната, в която рейтингът започва да работи като актив на доверие, а не просто като число.</p>
+        </div>
+        <div class="proof-card">
+          <div class="big">1 момент</div>
+          <p>има значение най-много — веднага след доброто преживяване, преди вниманието да изчезне.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="for-whom" style="background:linear-gradient(180deg,#ffffff,#faf8f4)">
+    <div class="container">
+      <div class="section-head">
+        <h2>Защо бизнесите губят ревюта, без дори да го осъзнават</h2>
+        <p class="lead">Не защото клиентите не са доволни. А защото процесът е неудобен, бавен и лесен за забравяне.</p>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="icon">😶</div>
+          <h3>Доволните клиенти рядко действат сами</h3>
+          <p>Колкото повече стъпки има между емоцията и ревюто, толкова по-малка е вероятността изобщо да го получите.</p>
+        </div>
+        <div class="pain-card">
+          <div class="icon">📉</div>
+          <h3>Едно лошо мнение тежи повече, когато няма поток от добри</h3>
+          <p>Без системен процес за събиране на реални позитивни отзиви, всяка негативна оценка става по-видима и по-скъпа.</p>
+        </div>
+        <div class="pain-card">
+          <div class="icon">🔍</div>
+          <h3>Клиентът проверява Google преди да ви се обади</h3>
+          <p>Първото впечатление често не е сайтът ви. Това е профилът ви, броят ревюта и усещането за доверие.</p>
+        </div>
+        <div class="pain-card">
+          <div class="icon">🚫</div>
+          <h3>Липсата на система прави конкурента да изглежда по-добър</h3>
+          <p>Не винаги защото е по-добър. Понякога просто е по-видим и по-убедителен в онлайн среда.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="comparison">
+        <div class="eyebrow" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#e2e8f0">ЯСНО РАЗГРАНИЧЕНИЕ</div>
+        <h2 style="color:#fff;margin-top:10px;text-shadow:0 1px 0 rgba(0,0,0,.08)">Не продаваме ревюта. Изграждаме легитимна система за събиране на истински ревюта.</h2>
+        <div class="comparison-grid">
+          <div class="comp-box">
+            <h3 style="color:#ffffff">Сивият модел</h3>
+            <div class="list">
+              <div class="li"><span class="check" style="color:#fca5a5">✕</span><span style="color:#f3f4f6">Фалшиви профили и скрит риск за бизнеса</span></div>
+              <div class="li"><span class="check" style="color:#fca5a5">✕</span><span style="color:#f3f4f6">Нарушаване на правилата на платформите</span></div>
+              <div class="li"><span class="check" style="color:#fca5a5">✕</span><span style="color:#f3f4f6">Краткосрочен ефект, дългосрочен проблем</span></div>
+              <div class="li"><span class="check" style="color:#fca5a5">✕</span><span style="color:#f3f4f6">Възможни санкции и репутационен удар</span></div>
+            </div>
+          </div>
+          <div class="comp-box">
+            <h3 style="color:#ffffff">Нашият модел</h3>
+            <div class="list">
+              <div class="li"><span class="check" style="color:#86efac">✓</span><span style="color:#f9fafb">NFC + QR система за реални клиенти на място</span></div>
+              <div class="li"><span class="check" style="color:#86efac">✓</span><span style="color:#f9fafb">Улесняваме процеса, не манипулираме резултата</span></div>
+              <div class="li"><span class="check" style="color:#86efac">✓</span><span style="color:#f9fafb">Подходящо за локални бизнеси с физически контакт</span></div>
+              <div class="li"><span class="check" style="color:#86efac">✓</span><span style="color:#f9fafb">Легитимен инструмент за trust capture и по-добър first impression</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="background:linear-gradient(180deg,#f9fafb,#ffffff)">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как работи услугата</h2>
+        <p class="lead">Само 3 лесни стъпки до повече реални ревюта и по-силен first impression за вашия бизнес.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step">
+          <div class="icon">①</div>
+          <h3>Получавате NFC / QR стикер</h3>
+          <p>Настройваме стикера към Google review flow или feedback логика и ви го изпращаме готов за поставяне.</p>
+        </div>
+        <div class="step">
+          <div class="icon">②</div>
+          <h3>Поставяте го в точния момент на контакт</h3>
+          <p>На каса, рецепция, маса, кабинет или витрина — там, където клиентът вече е доволен и емоцията е свежа.</p>
+        </div>
+        <div class="step">
+          <div class="icon">③</div>
+          <h3>Клиентът докосва телефона и стига директно до ревю</h3>
+          <p>Без обяснения, без линкове по чат, без неудобство. Само едно действие и много по-малко friction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head">
+        <h2>Къде работи най-добре</h2>
+        <p class="lead">Практична система за локални бизнеси, в които клиентът вече е физически на място и удовлетворението е ясно.</p>
+      </div>
+
+      <div class="platform-grid">
+        <div class="platform"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="restaurant" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Ресторанти и кафенета</h3><p>След плащане, когато доброто изживяване е още „топло“.</p></div>
+        <div class="platform"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1200&auto=format&fit=crop" alt="salon" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Салони и студиа</h3><p>Идеално за услуги, при които резултатът се вижда веднага.</p></div>
+        <div class="platform"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop" alt="clinic" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Клиники и кабинети</h3><p>Повече доверие там, където изборът често минава през рейтинга.</p></div>
+        <div class="platform"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop" alt="hotel" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Хотели и настаняване</h3><p>По-силен first impression и по-добро убеждение преди резервация.</p></div>
+        <div class="platform"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="car service" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Сервизи и авто услуги</h3><p>Точният момент е, когато клиентът си тръгва доволен.</p></div>
+        <div class="platform"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop" alt="office" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Офиси и агенции</h3><p>За бизнеси, в които репутацията трябва да се вижда още в търсенето.</p></div>
+        <div class="platform"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="fitness" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Фитнеси и клубове</h3><p>Подходящо за рецепции, front desk и onboarding flow.</p></div>
+        <div class="platform"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop" alt="local shop" style="width:100%;height:110px;object-fit:cover;border-radius:16px;margin-bottom:14px;"><h3>Малки локални магазини</h3><p>Всеки доволен клиент може да се превърне в ново онлайн доверие.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head">
+        <h2>Какво реално получавате</h2>
+        <p class="lead">Не продаваме просто стикер. Продаваме завършена mini система за trust capture.</p>
+      </div>
+
+      <div class="benefit-grid">
+        <div class="mini-card">
+          <h3>NFC стикер + QR backup</h3>
+          <p>Едно докосване, плюс резервен вариант при по-старо устройство или по-неуверен потребител.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Бърз setup към Google reviews</h3>
+          <p>Настройваме директна връзка към правилното място, без излишни междинни стъпки и объркване.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Премиум визия на стикера</h3>
+          <p>Стикерът трябва да изглежда като част от бранда ви, а не като евтин опит за молба за оценка.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Опция за feedback funnel</h3>
+          <p>В по-висок пакет можем да разделим публичните ревюта и вътрешния feedback, за да имате повече контрол.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Пакети и цени</h2>
+        <p class="lead">Започнете с работеща система. После надграждайте. Фокусът е ефект, не сложност.</p>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <div class="price">€49 <small>еднократно</small></div>
+          <p>За малки обекти, които искат бърз старт с реални Google ревюта.</p>
+          <ul>
+            <li>✓ 1 NFC / QR стикер</li>
+            <li>✓ Google review setup</li>
+            <li>✓ Базов дизайн</li>
+            <li>✓ Инструкция за позициониране</li>
+            <li>✓ Без месечен ангажимент</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary">Започни със Starter</a>
+        </div>
+
+        <div class="plan popular">
+          <div class="popular-badge">Най-популярен</div>
+          <h3>Business</h3>
+          <div class="price">€99 <small>+ €19/месец</small></div>
+          <p>За бизнеси, които искат повече точки на контакт и по-сериозна система.</p>
+          <ul>
+            <li>✓ 3 NFC / QR стикера</li>
+            <li>✓ Персонализирана визия</li>
+            <li>✓ Multi-point setup</li>
+            <li>✓ Основен analytics dashboard</li>
+            <li>✓ Имейл / SMS шаблони за follow-up</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Заяви Business</a>
+        </div>
+
+        <div class="plan">
+          <h3>Pro</h3>
+          <div class="price">Custom <small>по запитване</small></div>
+          <p>За вериги и по-сериозни обекти, които искат feedback funnel и репутационен процес.</p>
+          <ul>
+            <li>✓ Повече локации / обекти</li>
+            <li>✓ Feedback funnel</li>
+            <li>✓ Месечен reputation report</li>
+            <li>✓ AI assisted review responses</li>
+            <li>✓ Custom implementation</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary">Пиши за Pro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Често задавани въпроси</h2>
+        <p class="lead">Ясно, кратко и без заобикалки.</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Това фалшиви ревюта ли са?</h3>
+          <p>Не. Ние не създаваме профили и не пишем измислени мнения. Ние улесняваме реалните ви клиенти да оставят ревю в точния момент.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Законна ли е услугата?</h3>
+          <p>Да. Това е инфраструктура за събиране на реален customer feedback, а не манипулация на рейтинга.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Работи ли с iPhone и Android?</h3>
+          <p>Да. Използваме NFC + QR комбинация, така че винаги да има резервен вариант.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Колко ревюта ще получа?</h3>
+          <p>Не обещаваме фиксиран брой. Обещаваме по-лесен процес и много по-малко friction за клиента.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Може ли да е с нашия бранд?</h3>
+          <p>Да. При Business и нагоре можем да адаптираме визията така, че да изглежда естествено във вашия обект.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Може ли вътрешен feedback вместо директно ревю?</h3>
+          <p>Да. Това е една от най-силните версии на системата — доволните клиенти стигат до ревю, а проблемите идват първо при вас.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2 style="color:#ffffff">Не губете доволни клиенти в тишина.</h2>
+        <p>Превърнете реалното добро обслужване в видимо онлайн доверие. Пишете ни и ще ви покажем най-подходящата конфигурация за вашия обект.</p>
+        <div class="btns">
+          <a href="mailto:hello@reviewflow.bg" class="btn btn-light">Пиши ни</a>
+          <a href="#pricing" class="btn btn-secondary" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.14)">Виж цените</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container footer">
+    <div>ReviewFlow · Превърнете доволните клиенти в бизнес предимство.</div>
+  </div>
+</body>
+</html>
